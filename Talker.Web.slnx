@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Talker.Core/Talker.Core.csproj" />
+  <Project Path="Talker/Talker.csproj" />
+</Solution>
