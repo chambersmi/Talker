@@ -1,3 +1,6 @@
+using System.Windows.Input;
+using Talker.Core.Commands;
+using Talker.Core.Engine;
 using Talker.Hubs;
 
 namespace Talker
@@ -11,6 +14,11 @@ namespace Talker
             // Add services to the container.
             builder.Services.AddRazorPages();
             builder.Services.AddSignalR();
+
+            // Register Command Services
+            builder.Services.AddScoped<CommandSender>();
+            builder.Services.AddScoped<ITalkerCommand, LookCommand>();
+            builder.Services.AddSingleton<TalkerEngine>();
                 
             var app = builder.Build();
 

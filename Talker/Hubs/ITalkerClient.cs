@@ -1,7 +1,8 @@
-﻿namespace Talker.Hubs
+﻿
+namespace Talker.Hubs
 {
     public interface ITalkerClient
     {
-        Task ReceiveMessage(string user, string message);
+        Task ReceiveMessage(string input);
     }
 }
