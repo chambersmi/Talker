@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
+using Talker.Core.Commands;
 using Talker.Core.Models;
 using Talker.Core.ParserRequest;
 
@@ -8,30 +10,25 @@ namespace Talker.Core.Engine
 {
     public class TalkerEngine
     {
-        public string ProcessInput(User user, string input)
-        {
-            string reportingVerbs = string.Empty;
+        private readonly CommandParser _parser;
+        private readonly CommandRouter _router;
 
-            if(input.EndsWith("?"))
-            {
-                reportingVerbs = "ask";
-            }
-            else if(input.EndsWith("!"))
-            {
-                reportingVerbs = "exclaim";
-            }
-            else
-            {
-                reportingVerbs = "say";
-            }
-            return $"You {reportingVerbs}: {input}";
+        public TalkerEngine(CommandParser parser, CommandRouter router)
+        {
+            _parser = parser;
+            _router = router;
         }
 
-        public async Task Test()
+        public async Task<string> ProcessInput(User user, string input)
         {
-            var parser = new CommandParser();
-            var request = parser.Parse(".look");
-            Console.WriteLine($"Request Command: {request.Command}");
+            var request = _parser.Parse(input);
+
+            if(!request.IsCommand)
+            {
+                return $"{user.Username}: {request.Message}";
+            }
+
+            return await _router.ExecuteAsync(user, request);
         }
     }
 }

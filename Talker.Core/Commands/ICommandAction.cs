@@ -6,7 +6,7 @@ using Talker.Core.ParserRequest;
 
 namespace Talker.Core.Commands
 {
-    public interface ITalkerCommand
+    public interface ICommandAction
     {
         string CommandName { get; }
         Task<string> ExecuteAsync(User user, CommandRequest request);

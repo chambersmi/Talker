@@ -17,13 +17,6 @@ namespace Talker.Hubs
 
         public async Task ProcessInput(string input)
         {
-            var request = new CommandRequest { Command = input };
-            var commandList = new List<ITalkerCommand>
-            {
-                new LookCommand()
-            };
-
-            var sender = new CommandSender(commandList);
             
             var user = new User
             {
@@ -31,13 +24,9 @@ namespace Talker.Hubs
                 CurrentRoomId = 1
             };
 
-            string result = sender.ExecuteAsync(user, request).GetAwaiter().GetResult();
+            var result = await _engine.ProcessInput(user, input);
 
-            Console.WriteLine($"Command Result: {result}");
-
-            var output = _engine.ProcessInput(user, input);
-
-            await Clients.Caller.ReceiveMessage(output);
+            await Clients.Caller.ReceiveMessage(result);
         }
     }
 }

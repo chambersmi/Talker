@@ -9,11 +9,11 @@ namespace Talker.Core.Commands
     /// <summary>
     /// Finds the correct command from the CommandRequest
     /// </summary>
-    public class CommandSender
+    public class CommandRouter
     {
-        private readonly IEnumerable<ITalkerCommand> _commands;
+        private readonly IEnumerable<ICommandAction> _commands;
 
-        public CommandSender(IEnumerable<ITalkerCommand> commands)
+        public CommandRouter(IEnumerable<ICommandAction> commands)
         {
             _commands = commands;
         }

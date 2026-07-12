@@ -1,6 +1,8 @@
 using System.Windows.Input;
 using Talker.Core.Commands;
 using Talker.Core.Engine;
+using Talker.Core.ParserRequest;
+using Talker.Core.Services;
 using Talker.Hubs;
 
 namespace Talker
@@ -16,10 +18,20 @@ namespace Talker
             builder.Services.AddSignalR();
 
             // Register Command Services
-            builder.Services.AddScoped<CommandSender>();
-            builder.Services.AddScoped<ITalkerCommand, LookCommand>();
-            builder.Services.AddSingleton<TalkerEngine>();
-                
+
+            // Singletons
+            builder.Services.AddSingleton<CommandParser>(); // no state
+            builder.Services.AddSingleton<RoomService>();
+
+            // Scopedededes
+            builder.Services.AddScoped<CommandRouter>();                                 
+            builder.Services.AddScoped<TalkerEngine>();
+            
+            // Register Commands
+            builder.Services.AddScoped<ICommandAction, LookCommand>();
+            builder.Services.AddScoped<ICommandAction, GoCommand>();
+            builder.Services.AddScoped<ICommandAction, TellCommand>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
