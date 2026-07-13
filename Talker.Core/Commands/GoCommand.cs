@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Talker.Core.Commands.Utilities;
 using Talker.Core.Models;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;

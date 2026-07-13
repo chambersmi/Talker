@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Talker.Core.Models.Enums;
 
 namespace Talker.Core.Models
 {

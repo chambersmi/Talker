@@ -4,7 +4,7 @@ using System.Text;
 using Talker.Core.Models;
 using Talker.Core.ParserRequest;
 
-namespace Talker.Core.Commands
+namespace Talker.Core.Commands.Utilities
 {
     public interface ICommandAction
     {

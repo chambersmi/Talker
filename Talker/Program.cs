@@ -1,9 +1,11 @@
 using System.Windows.Input;
 using Talker.Core.Commands;
+using Talker.Core.Commands.Utilities;
 using Talker.Core.Engine;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
 using Talker.Hubs;
+using Talker.MiddlewareServices;
 
 namespace Talker
 {
@@ -17,20 +19,18 @@ namespace Talker
             builder.Services.AddRazorPages();
             builder.Services.AddSignalR();
 
-            // Register Command Services
-
             // Singletons
             builder.Services.AddSingleton<CommandParser>(); // no state
             builder.Services.AddSingleton<RoomService>();
+            builder.Services.AddSingleton<SessionService>();
 
-            // Scopedededes
+            // Scoped
             builder.Services.AddScoped<CommandRouter>();                                 
             builder.Services.AddScoped<TalkerEngine>();
-            
-            // Register Commands
-            builder.Services.AddScoped<ICommandAction, LookCommand>();
-            builder.Services.AddScoped<ICommandAction, GoCommand>();
-            builder.Services.AddScoped<ICommandAction, TellCommand>();
+
+            // Call method for implementing talker commands
+            builder.Services.RegisterCommandServices();
+
 
             var app = builder.Build();
 

@@ -1,4 +1,4 @@
-﻿namespace Talker.Core.Models
+﻿namespace Talker.Core.Models.Enums
 {
     public enum RoleEnum
     {
