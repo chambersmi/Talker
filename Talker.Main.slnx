@@ -3,5 +3,5 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="Talker.Core/Talker.Core.csproj" />
-  <Project Path="Talker/Talker.csproj" />
+  <Project Path="Talker.Main/Talker.Main.csproj" />
 </Solution>
