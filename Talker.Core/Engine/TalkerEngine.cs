@@ -5,6 +5,7 @@ using System.Text;
 using Talker.Core.Commands.Utilities;
 using Talker.Core.Models;
 using Talker.Core.ParserRequest;
+using Talker.Core.Services;
 
 namespace Talker.Core.Engine
 {
@@ -12,23 +13,35 @@ namespace Talker.Core.Engine
     {
         private readonly CommandParser _parser;
         private readonly CommandRouter _router;
+        private readonly ChatService _chatService;
 
-        public TalkerEngine(CommandParser parser, CommandRouter router)
+        public TalkerEngine(
+            CommandParser parser, 
+            CommandRouter router,
+            ChatService chatService)
         {
             _parser = parser;
             _router = router;
+            _chatService = chatService;
         }
 
-        public async Task<string> ProcessInput(User user, string input)
+        public async Task<EngineResponse> ProcessInput(User user, string input)
         {
+            // Checks what the message is from the user
             var request = _parser.Parse(input);
 
-            if(!request.IsCommand)
+            if(request.IsCommand)
             {
-                return $"{user.Username}: {request.Message}";
+                var result = await _router.ExecuteAsync(user, request);
+
+                return new EngineResponse
+                {
+                    Broadcast = false,
+                    SenderMessage = result
+                };
             }
 
-            return await _router.ExecuteAsync(user, request);
+            return _chatService.BuildChat(user, request.Message);
         }
     }
 }

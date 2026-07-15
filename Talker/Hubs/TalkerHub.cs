@@ -20,11 +20,17 @@ namespace Talker.Hubs
 
         public override async Task OnConnectedAsync()
         {
+
+            //var user = _sessionService.GetUser(Context.ConnectionId);
+
             var user = new User
             {
-                Username = $"Guest{Random.Shared.Next(1000, 9999)}",
-                CurrentRoomId = 1
+                Username = $"Mike{Random.Shared.Next(1000, 5000)}",
+                CurrentRoomId = 1,
+                LoginTime = DateTime.UtcNow
             };
+
+            if (user == null) return;
 
             _sessionService.AddSession(Context.ConnectionId, user);
 
@@ -50,13 +56,37 @@ namespace Talker.Hubs
         public async Task ProcessInput(string input)
         {
 
+            _sessionService.UpdateActivity(Context.ConnectionId);
+
             var user = _sessionService.GetUser(Context.ConnectionId);
 
-            if (user == null) return;
+            if (user==null)
+            {
+                return;
+            }
 
-            var result = await _engine.ProcessInput(user, input);
+            var response = await _engine.ProcessInput(user, input);
 
-            await Clients.Caller.ReceiveMessage(result);
+            // Send something back to the sender/user
+            await Clients.Caller.ReceiveMessage(response.SenderMessage);
+
+            // Commands stop here
+            if (!response.Broadcast)
+                return;
+
+            // Broadcast only to everyone else in the room
+            var sessions = _sessionService.GetSessionsInRoom(user.CurrentRoomId);
+
+            foreach(var session in sessions)
+            {
+                if(session.ConnectionId == Context.ConnectionId)
+                {
+                    continue;
+                }
+
+                await Clients.Client(session.ConnectionId)
+                    .ReceiveMessage(response.ReceiverMessage);
+            }
         }
     }
 }

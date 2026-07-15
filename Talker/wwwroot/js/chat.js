@@ -15,6 +15,7 @@
         const message = document.getElementById("messageInput").value;
         try {
             await connection.invoke("ProcessInput", message);
+           
         } catch (err) {
             console.log("Error in Send Message: " + err);
         }

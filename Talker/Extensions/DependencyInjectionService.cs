@@ -1,7 +1,7 @@
 ﻿using Talker.Core.Commands;
 using Talker.Core.Commands.Utilities;
 
-namespace Talker.MiddlewareServices
+namespace Talker.Extensions
 {
     /// <summary>
     /// This class is going to grow very large when registering all commands
@@ -18,7 +18,5 @@ namespace Talker.MiddlewareServices
 
             return services;
         }
-
-
     }
 }

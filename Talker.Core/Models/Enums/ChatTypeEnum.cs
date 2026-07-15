@@ -4,6 +4,7 @@ using System.Text;
 
 namespace Talker.Core.Models.Enums
 {
+    [Obsolete]
     public enum ChatTypeEnum
     {
         Say,

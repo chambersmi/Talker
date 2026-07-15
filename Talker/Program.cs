@@ -5,7 +5,7 @@ using Talker.Core.Engine;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
 using Talker.Hubs;
-using Talker.MiddlewareServices;
+using Talker.Extensions;
 
 namespace Talker
 {
@@ -23,8 +23,10 @@ namespace Talker
             builder.Services.AddSingleton<CommandParser>(); // no state
             builder.Services.AddSingleton<RoomService>();
             builder.Services.AddSingleton<SessionService>();
+            builder.Services.AddSingleton<UserService>();
+            builder.Services.AddSingleton<ChatService>();
 
-            // Scoped
+
             builder.Services.AddScoped<CommandRouter>();                                 
             builder.Services.AddScoped<TalkerEngine>();
 

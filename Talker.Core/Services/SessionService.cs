@@ -8,7 +8,13 @@ namespace Talker.Core.Services
     public class SessionService
     {
         private readonly Dictionary<string, Session> _sessions = new();
-        public IReadOnlyDictionary<string, Session> Sessions => _sessions;
+        public IReadOnlyCollection<Session> Sessions => _sessions.Values;
+        private readonly UserService _userService;
+
+        public SessionService(UserService userService)
+        {
+            _userService = userService;
+        }
 
         public void AddSession(string connectionId, User user)
         {
@@ -17,11 +23,17 @@ namespace Talker.Core.Services
                 ConnectionId = connectionId,
                 User = user
             };
+
+            _userService.AddUser(user);
         }
 
         public void RemoveSession(string connectionId)
         {
-            _sessions.Remove(connectionId);
+            if(_sessions.TryGetValue(connectionId, out var session))
+            {
+                _userService.RemoveUser(session.User);
+                _sessions.Remove(connectionId);
+            }
         }
 
         public Session? GetSession(string connectionId)
@@ -34,6 +46,21 @@ namespace Talker.Core.Services
         public User? GetUser(string connectionId)
         {
             return GetSession(connectionId)?.User;
+        }
+
+        public void UpdateActivity(string connectionId)
+        {
+            var session = GetSession(connectionId);
+
+            if(session != null)
+            {
+                session.LastActivity = DateTime.Now;
+            }
+        }
+
+        public IEnumerable<Session> GetSessionsInRoom(int roomId)
+        {
+            return _sessions.Values.Where(s => s.User.CurrentRoomId == roomId);
         }
     }
 }

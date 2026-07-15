@@ -8,53 +8,35 @@ namespace Talker.Core.Services
 {
     public class ChatService
     {
-        public ChatMessage CreateSay(User user, string message)
+        public EngineResponse BuildChat(User user, string message)
         {
-            ChatTypeEnum type;
-
             if(message.EndsWith("?"))
             {
-                type = ChatTypeEnum.Ask;
-            }
-            else if(message.EndsWith("!"))
-            {
-                type = ChatTypeEnum.Exclaim;
-            }
-            else
-            {
-                type = ChatTypeEnum.Say;
+                return new EngineResponse
+                {
+                    Broadcast = true,
+                    SenderMessage = $"You ask: {message}",
+                    ReceiverMessage = $"{user.Username} asks: {message}"
+                };
             }
 
-            return type switch
+            if(message.EndsWith("!"))
             {
-                ChatTypeEnum.Ask => new ChatMessage
+                return new EngineResponse
                 {
-                    ChatType = type,
-                    SenderText = $"You ask: {message}",
-                    ReceiverText = $"{user.Username} asks: {message}"
-                },
+                    Broadcast = true,
+                    SenderMessage = $"You exclaim: {message}",
+                    ReceiverMessage = $"{user.Username} exclaims: {message}"
+                };
+            }
 
-                ChatTypeEnum.Exclaim => new ChatMessage
-                {
-                    ChatType = type,
-                    SenderText = $"You exclaim: {message}",
-                    ReceiverText = $"{user.Username} exclaims: {message}"
-                },
-
-                ChatTypeEnum.Say => new ChatMessage
-                {
-                    ChatType = type,
-                    SenderText = $"You say: {message}",
-                    ReceiverText = $"{user.Username} says: {message}"
-                },
-
-                _ => new ChatMessage
-                {
-                    ChatType = ChatTypeEnum.Say,
-                    SenderText = $"You say: {message}",
-                    ReceiverText = $"{user.Username} says: {message}"
-                }
+            return new EngineResponse
+            {
+                Broadcast = true,
+                SenderMessage = $"You say: {message}",
+                ReceiverMessage = $"{user.Username} says: {message}"
             };
         }
+        
     }
 }

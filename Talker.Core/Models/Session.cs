@@ -6,8 +6,9 @@ namespace Talker.Core.Models
 {
     public class Session
     {
-        public string ConnectionId { get; set; } = string.Empty;
-        public User User { get; set; } = null!;
-        public DateTime ConnectedAt { get; set; } = DateTime.Now;
+        public string ConnectionId { get; init; } = string.Empty;
+        public User User { get; init; } = null!;
+        public DateTime ConnectedAt { get; init; } = DateTime.Now;
+        public DateTime LastActivity { get; set; } = DateTime.Now;
     }
 }

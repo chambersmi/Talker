@@ -5,6 +5,7 @@ using Talker.Core.Models.Enums;
 
 namespace Talker.Core.Models
 {
+    [Obsolete]
     public class ChatMessage
     {
         public ChatTypeEnum ChatType { get; set; }
