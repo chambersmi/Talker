@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Talker.Core.Models;
 using Talker.Core.Models.Enums;
+using Talker.Core.Models.Responses;
 
 namespace Talker.Core.Services
 {

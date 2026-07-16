@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Talker.Core.Commands.Utilities;
+using Talker.Core.Common;
 using Talker.Core.Models;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
@@ -17,7 +18,7 @@ namespace Talker.Core.Commands
             _roomService = roomService;
         }
 
-        public string CommandName { get; } = "go";
+        public string CommandName => UserCommands.Go;
 
         public async Task<string> ExecuteAsync(User user, CommandRequest request)
         {

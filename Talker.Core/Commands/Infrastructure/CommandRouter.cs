@@ -11,25 +11,23 @@ namespace Talker.Core.Commands.Utilities
     /// </summary>
     public class CommandRouter
     {
-        private readonly IEnumerable<ICommandAction> _commands;
+        private readonly Dictionary<string, ICommandAction> _commands;
 
         public CommandRouter(IEnumerable<ICommandAction> commands)
         {
-            _commands = commands;
+            _commands = commands.ToDictionary(
+                c => c.CommandName,
+                StringComparer.OrdinalIgnoreCase);
         }
 
         public async Task<string> ExecuteAsync(User user, CommandRequest request)
         {
-            var command = _commands.FirstOrDefault(
-                c => c.CommandName.Equals(request.Command,
-                StringComparison.OrdinalIgnoreCase));
-
-            if(command == null)
+            if(_commands.TryGetValue(request.Command, out var command))
             {
-                return $"Unkown command: {request.Command}";
+                return await command.ExecuteAsync(user, request);
             }
 
-            return await command.ExecuteAsync(user, request);
+            return $"Unknown Command: {request.Command}";
         }
     }
 }

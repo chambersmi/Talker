@@ -15,6 +15,7 @@ namespace Talker.Extensions
             services.AddScoped<ICommandAction, LookCommand>();
             services.AddScoped<ICommandAction, GoCommand>();
             services.AddScoped<ICommandAction, TellCommand>();
+            services.AddScoped<ICommandAction, WhoCommand>();
 
             return services;
         }

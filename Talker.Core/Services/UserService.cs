@@ -8,7 +8,7 @@ namespace Talker.Core.Services
     public class UserService
     {
         private readonly List<User> _onlineUsers = new();
-        public IReadOnlyList<User> OnlineUsers => _onlineUsers;
+        public IReadOnlyList<User> OnlineUsers => _onlineUsers;        
 
         public void AddUser(User user)
         {

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using Talker.Core.Commands.Utilities;
+using Talker.Core.Common;
 using Talker.Core.Models;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
@@ -12,13 +13,15 @@ namespace Talker.Core.Commands
     public class LookCommand : ICommandAction
     {
         private readonly RoomService _roomService;
+        private readonly UserService _userService;
 
-        public LookCommand(RoomService roomService)
+        public LookCommand(RoomService roomService, UserService userService)
         {
-            _roomService = new RoomService();
+            _roomService = roomService;
+            _userService = userService;
         }
 
-        public string CommandName { get; } = "look";
+        public string CommandName => UserCommands.Look;
 
         public async Task<string> ExecuteAsync(User user, CommandRequest request)
         {
@@ -28,20 +31,54 @@ namespace Talker.Core.Commands
             // Return the room description
             if(room == null)
             {
-                return await Task.FromResult("There is not a room description for this.");
+                return await Task.FromResult("You are floating in the void!");
             }
+
+            var people = _userService.GetUsersInRoom(room.RoomId)
+                .Select(u => u.Username)
+                .ToList();
 
             // Get Exits
             var exits = room.ConnectedRooms
                 .Select(id => _roomService.GetRoom(id)?.RoomName)
-                .Where(n => n != null);
+                .Where(n => n != null)
+                .Select(n => n!)
+                .ToList();
 
 
-            var description =
-                $"{room.RoomName}\n\n{room.RoomDescription}\n" +
-                $"Exits: {string.Join(", ", exits)}";
+            return GetRoomInformation(room, people, exits);
+        }
 
-            return await Task.FromResult(description);
+        private string GetRoomInformation(Room room, List<string> people, List<string> exits) {
+
+            var sb = new StringBuilder();
+
+            sb.AppendLine("New!");
+            sb.AppendLine(room.RoomName);
+            sb.AppendLine();
+            sb.AppendLine(room.RoomDescription);
+
+            if(!string.IsNullOrWhiteSpace(room.Topic))
+            {
+                sb.AppendLine($"Topic: {room.Topic}");
+            }
+
+            if(people != null && people.Count > 0)
+            {
+                sb.AppendLine("People Here:");
+                foreach(var person in people)
+                {
+                    sb.AppendLine(person);
+                }
+            }
+
+            if(exits != null && exits.Count > 0)
+            {
+                sb.Append("Exits: ");
+                sb.AppendLine(string.Join(", ", exits));
+            }
+
+            return sb.ToString().TrimEnd();
         }
     }
 }

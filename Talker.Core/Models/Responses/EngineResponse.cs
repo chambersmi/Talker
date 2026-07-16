@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Talker.Core.Models
+namespace Talker.Core.Models.Responses
 {
     public class EngineResponse
     {
