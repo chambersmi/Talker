@@ -53,29 +53,47 @@ namespace Talker.Core.Commands
 
             var sb = new StringBuilder();
 
-            sb.AppendLine("New!");
-            sb.AppendLine(room.RoomName);
+            sb.AppendLine($"Room: {room.RoomName}");
+
+            // BLANK LINE
             sb.AppendLine();
+
             sb.AppendLine(room.RoomDescription);
 
-            if(!string.IsNullOrWhiteSpace(room.Topic))
-            {
-                sb.AppendLine($"Topic: {room.Topic}");
-            }
+            // BLANK LINE
+            sb.AppendLine();
 
-            if(people != null && people.Count > 0)
+            sb.AppendLine("People Here:");
+            if (people != null && people.Count > 1)
             {
-                sb.AppendLine("People Here:");
                 foreach(var person in people)
                 {
                     sb.AppendLine(person);
                 }
+ 
+            }
+            else
+            {
+                sb.AppendLine("You are alone here. :(");
+                
             }
 
-            if(exits != null && exits.Count > 0)
+            // BLANK LINE
+            sb.AppendLine();
+
+
+            if (exits != null && exits.Count > 0)
             {
                 sb.Append("Exits: ");
                 sb.AppendLine(string.Join(", ", exits));
+            }
+
+            // BLANK LINE
+            sb.AppendLine();
+
+            if (!string.IsNullOrWhiteSpace(room.Topic))
+            {
+                sb.AppendLine($"Topic: {room.Topic}");
             }
 
             return sb.ToString().TrimEnd();

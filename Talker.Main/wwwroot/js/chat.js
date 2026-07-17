@@ -11,7 +11,7 @@
     });
 
     document.getElementById("send").addEventListener("click", async () => {
-        const user = document.getElementById("userInput").value;
+        //const user = document.getElementById("userInput").value;
         const message = document.getElementById("messageInput").value;
         try {
             await connection.invoke("ProcessInput", message);

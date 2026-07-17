@@ -68,6 +68,11 @@ namespace Talker.Core.Services
         public bool CanTravel(Room currentRoom, Room destination)
         {
             return currentRoom.ConnectedRooms.Contains(destination.RoomId);
-        }        
+        }
+        
+        public int RoomsCount()
+        {
+            return _rooms.Count;
+        }
     }
 }
