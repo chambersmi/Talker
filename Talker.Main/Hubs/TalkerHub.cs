@@ -26,13 +26,20 @@ namespace Talker.Hubs
             var user = new User
             {
                 Username = $"Mike{Random.Shared.Next(1000, 5000)}",
-                CurrentRoomId = 1,
+                CurrentRoomId = 1, //roomService.getstartingroom().roomid;
                 LoginTime = DateTime.UtcNow
             };
 
+            if(user != null)
+            {
+                var look = await _engine.ProcessInput(user, ".look");
+
+                await Clients.Caller.ReceiveMessage(look.SenderMessage);
+            }
+
             if (user == null) return;
 
-            _sessionService.AddSession(Context.ConnectionId, user);
+            _sessionService.AddSession(Context.ConnectionId, user);            
 
             Console.WriteLine($"{user.Username} connected.");
 

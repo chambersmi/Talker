@@ -12,11 +12,11 @@ namespace Talker.Extensions
         public static IServiceCollection RegisterCommandServices(this IServiceCollection services)
         {
             // Register Commands
-            services.AddScoped<ICommandAction, LookCommand>();
-            services.AddScoped<ICommandAction, GoCommand>();
-            services.AddScoped<ICommandAction, TellCommand>();
-            services.AddScoped<ICommandAction, WhoCommand>();
-            services.AddScoped<ICommandAction, StatsCommand>();
+            services.AddSingleton<ICommandAction, LookCommand>();
+            services.AddSingleton<ICommandAction, GoCommand>();
+            services.AddSingleton<ICommandAction, TellCommand>();
+            services.AddSingleton<ICommandAction, WhoCommand>();
+            services.AddSingleton<ICommandAction, StatsCommand>();
 
             return services;
         }

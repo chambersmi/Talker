@@ -12,39 +12,49 @@ namespace Talker.Core.Commands
     public class GoCommand : ICommandAction
     {
         private readonly RoomService _roomService;
+        public string CommandName => UserCommands.Go;
 
         public GoCommand(RoomService roomService)
         {
             _roomService = roomService;
         }
 
-        public string CommandName => UserCommands.Go;
-
-        public async Task<string> ExecuteAsync(User user, CommandRequest request)
+        public Task<string> ExecuteAsync(User user, CommandRequest request)
         {
             if(request.Arguments.Count == 0)
             {
-                return await Task.FromResult("Go where?\n.go <roomname>");
+                return Task.FromResult("Go where?\n.go <roomname>");
             }
 
-            var destination = _roomService.GetRoom(request.Arguments[0]);
-            Console.WriteLine($"DESTINATION: {destination}");
+            var roomName = string.Join(" ", request.Arguments);
+
+            var destination = _roomService.GetRoom(roomName);
 
             if(destination == null)
             {
-                return await Task.FromResult("That room doesn't exist.");
+                return Task.FromResult($"There is no room called {roomName}");
             }
 
-            var currentRoomId = _roomService.GetRoom(user.CurrentRoomId);
+            var currentRoom = _roomService.GetRoom(user.CurrentRoomId);
 
-            if(!_roomService.CanTravel(currentRoomId!, destination))
+            if(currentRoom == null)
             {
-                return await Task.FromResult("You can't go there from here.");
+                return Task.FromResult("You are lost in the void.");
             }
 
-            user.CurrentRoomId = destination.RoomId;
+            if(destination.RoomId == currentRoom.RoomId)
+            {
+                return Task.FromResult("You're already there!");
+            }
 
-            return await Task.FromResult($"You enter {destination.RoomName}");
+            if(!_roomService.CanTravel(currentRoom, destination))
+            {
+                return Task.FromResult($"You can't get to {destination.RoomName} from here");
+            }
+
+            _roomService.MoveUser(user, destination.RoomId);
+
+            return Task.FromResult($"You walk to {destination.RoomName}");
 
         }
     }

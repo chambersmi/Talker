@@ -27,8 +27,8 @@ namespace Talker
             builder.Services.AddSingleton<ChatService>();
 
 
-            builder.Services.AddScoped<CommandRouter>();                                 
-            builder.Services.AddScoped<TalkerEngine>();
+            builder.Services.AddSingleton<CommandRouter>();                                 
+            builder.Services.AddSingleton<TalkerEngine>();
 
             // Call method for implementing talker commands
             builder.Services.RegisterCommandServices();

@@ -69,6 +69,26 @@ namespace Talker.Core.Services
         {
             return currentRoom.ConnectedRooms.Contains(destination.RoomId);
         }
+
+        public bool MoveUser(User user, int destinationRoomId)
+        {
+            var destination = GetRoom(destinationRoomId);
+
+            if(destination == null)
+            {
+                return false;
+            }
+
+            user.CurrentRoomId = destinationRoomId;
+
+            return true;
+
+        }
+
+        public Room GetStartingRoom()
+        {
+            return GetRoom(1)!;
+        }
         
         public int RoomsCount()
         {
