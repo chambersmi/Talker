@@ -9,7 +9,7 @@ namespace Talker.Core.Models.Responses
         public TextResponse(string message)
         {
             SenderMessage = message;
-            Broadcast = false;
+            Broadcast = true;
         }
     }
 }

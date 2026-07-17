@@ -4,10 +4,26 @@
         .withAutomaticReconnect()
         .build();
 
-    connection.on("ReceiveMessage", (output) => {
+    // connection.on("ReceiveResponse", (output) => {
+    //     console.log(`Response: ${response.senderMessage}`);
+
+    //     const li = document.createElement("li");
+    //     li.textContent = `${output}`;
+
+    //     document.getElementById("messageList").appendChild(li);
+    // });
+
+    connection.on("ReceiveResponse", function (response) {
+
+        console.log(response.senderMessage);
+
         const li = document.createElement("li");
-        li.textContent = `${output}`;
-        document.getElementById("messageList").appendChild(li);
+        li.textContent = response.senderMessage;
+
+        document
+            .getElementById("messageList")
+            .appendChild(li);
+
     });
 
     document.getElementById("send").addEventListener("click", async () => {

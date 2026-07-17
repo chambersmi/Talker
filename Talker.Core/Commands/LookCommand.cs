@@ -5,6 +5,7 @@ using System.Text;
 using Talker.Core.Commands.Utilities;
 using Talker.Core.Common;
 using Talker.Core.Models;
+using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
 
@@ -23,7 +24,7 @@ namespace Talker.Core.Commands
 
         public string CommandName => UserCommands.Look;
 
-        public async Task<string> ExecuteAsync(User user, CommandRequest request)
+        public Task<EngineResponse> ExecuteAsync(User user, CommandRequest request)
         {
             // Find the users current room
             var room = _roomService.GetRoom(user.CurrentRoomId);
@@ -31,11 +32,13 @@ namespace Talker.Core.Commands
             // Return the room description
             if(room == null)
             {
-                return await Task.FromResult("You are floating in the void!");
+                return Task.FromResult(EngineResponse.Text($"You are floating in the void!"));
             }
 
             var people = _userService.GetUsersInRoom(room.RoomId)
-                .Select(u => u.Username)
+                //.Select(u => u.Username)
+                .Select(u => $"{u.Username} - {u.Description}")
+                
                 .ToList();
 
             // Get Exits
@@ -45,8 +48,9 @@ namespace Talker.Core.Commands
                 .Select(n => n!)
                 .ToList();
 
+            var getRoomInformation = GetRoomInformation(room, people, exits);
 
-            return GetRoomInformation(room, people, exits);
+            return Task.FromResult(EngineResponse.Text($"Testing.\n{getRoomInformation}"));
         }
 
         private string GetRoomInformation(Room room, List<string> people, List<string> exits) {
@@ -84,7 +88,7 @@ namespace Talker.Core.Commands
 
             if (exits != null && exits.Count > 0)
             {
-                sb.Append("Exits: ");
+                sb.Append("Exits are: ");
                 sb.AppendLine(string.Join(", ", exits));
             }
 

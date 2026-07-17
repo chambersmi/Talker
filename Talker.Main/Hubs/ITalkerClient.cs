@@ -1,8 +1,10 @@
 ﻿
+using Talker.Core.Models.Responses;
+
 namespace Talker.Hubs
 {
     public interface ITalkerClient
     {
-        Task ReceiveMessage(string input);
+        Task ReceiveResponse(EngineResponse input);
     }
 }

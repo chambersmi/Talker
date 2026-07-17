@@ -4,6 +4,7 @@ using System.Text;
 using Talker.Core.Commands.Utilities;
 using Talker.Core.Common;
 using Talker.Core.Models;
+using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
 
@@ -27,7 +28,7 @@ namespace Talker.Core.Commands
 
         public string CommandName => UserCommands.Stats;
 
-        public Task<string> ExecuteAsync(User user, CommandRequest request)
+        public Task<EngineResponse> ExecuteAsync(User user, CommandRequest request)
         {
             var sb = new StringBuilder();
             sb.AppendLine("================ Talker Statistics ================ ");
@@ -42,7 +43,7 @@ namespace Talker.Core.Commands
             sb.AppendLine($"Role         : {user.UserRole}");
             sb.AppendLine($"Idle         : {user.LastActivity} (not yet working)");
 
-            return Task.FromResult(sb.ToString());
+            return Task.FromResult(EngineResponse.Text(sb.ToString()));
         }
     }
 }

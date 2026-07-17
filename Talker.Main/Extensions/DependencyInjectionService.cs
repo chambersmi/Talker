@@ -17,6 +17,7 @@ namespace Talker.Extensions
             services.AddSingleton<ICommandAction, TellCommand>();
             services.AddSingleton<ICommandAction, WhoCommand>();
             services.AddSingleton<ICommandAction, StatsCommand>();
+            services.AddSingleton<ICommandAction, DescriptionCommand>();
 
             return services;
         }

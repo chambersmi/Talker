@@ -5,6 +5,7 @@ using System.Text;
 using Talker.Core.Commands.Utilities;
 using Talker.Core.Common;
 using Talker.Core.Models;
+using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 
 namespace Talker.Core.Commands
@@ -13,12 +14,11 @@ namespace Talker.Core.Commands
     {
         public string CommandName => UserCommands.Tell;
 
-        public async Task<string> ExecuteAsync(User user, CommandRequest request)
+        public Task<EngineResponse> ExecuteAsync(User user, CommandRequest request)
         {
             if(request.Arguments.Count < 2)
             {
-                return await Task.FromResult(
-                    "Usage: .tell <user> <message>");
+                return Task.FromResult(EngineResponse.Text($"Usage: .tell <user> <message>"));
             }
 
             var targetUser = request.Arguments[0];
@@ -28,8 +28,7 @@ namespace Talker.Core.Commands
 
             var message = string.Join(" ", request.Arguments.Skip(1));
 
-            return await Task.FromResult(
-                $"Mock private message to {targetUser}: {message}");
+            return Task.FromResult(EngineResponse.Text($"Mock private message to {targetUser}: {message}"));
         }
     }
 }

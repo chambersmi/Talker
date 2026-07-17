@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Talker.Core.Models;
+using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 
 namespace Talker.Core.Commands.Utilities
@@ -9,6 +10,6 @@ namespace Talker.Core.Commands.Utilities
     public interface ICommandAction
     {
         string CommandName { get; }
-        Task<string> ExecuteAsync(User user, CommandRequest request);
+        Task<EngineResponse> ExecuteAsync(User user, CommandRequest request);
     }
 }

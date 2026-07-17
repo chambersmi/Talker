@@ -14,5 +14,6 @@ namespace Talker.Core.Common
         public const string Quit = "quit";
         public const string AFK = "afk";
         public const string Stats = "stats";
+        public const string Desc = "desc";
     }
 }

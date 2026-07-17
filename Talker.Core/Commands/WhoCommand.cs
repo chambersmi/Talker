@@ -4,6 +4,7 @@ using System.Text;
 using Talker.Core.Commands.Utilities;
 using Talker.Core.Common;
 using Talker.Core.Models;
+using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
 
@@ -20,7 +21,7 @@ namespace Talker.Core.Commands
             _userService = userService;
         }
 
-        public Task<string> ExecuteAsync(User user, CommandRequest request)
+        public Task<EngineResponse> ExecuteAsync(User user, CommandRequest request)
         {
             var users = _userService.OnlineUsers
                 .OrderBy(u => u.Username)
@@ -40,7 +41,7 @@ namespace Talker.Core.Commands
             sb.AppendLine($"Total Users: {users.Count}");
             sb.AppendLine();
 
-            return Task.FromResult(sb.ToString().TrimEnd());
+            return Task.FromResult(EngineResponse.Text(sb.ToString().TrimEnd()));
         }
     }
 }

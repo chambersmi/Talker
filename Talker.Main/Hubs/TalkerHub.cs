@@ -2,6 +2,7 @@
 using Talker.Core.Commands;
 using Talker.Core.Engine;
 using Talker.Core.Models;
+using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
 
@@ -30,16 +31,11 @@ namespace Talker.Hubs
                 LoginTime = DateTime.UtcNow
             };
 
-            if(user != null)
-            {
-                var look = await _engine.ProcessInput(user, ".look");
-
-                await Clients.Caller.ReceiveMessage(look.SenderMessage);
-            }
-
             if (user == null) return;
 
-            _sessionService.AddSession(Context.ConnectionId, user);            
+
+            _sessionService.AddSession(Context.ConnectionId, user);
+
 
             Console.WriteLine($"{user.Username} connected.");
 
@@ -74,25 +70,31 @@ namespace Talker.Hubs
 
             var response = await _engine.ProcessInput(user, input);
 
-            // Send something back to the sender/user
-            await Clients.Caller.ReceiveMessage(response.SenderMessage);
+            await Clients.Caller.ReceiveResponse(response);
 
-            // Commands stop here
-            if (!response.Broadcast)
-                return;
+            if(response.Broadcast)
+            {
+                await BroadcastToRoom(user.CurrentRoomId, response.ReceiverMessage, Context.ConnectionId);
+            }
 
-            // Broadcast only to everyone else in the room
-            var sessions = _sessionService.GetSessionsInRoom(user.CurrentRoomId);
+        }
+
+        private async Task BroadcastToRoom(int roomId, string message, string? excludeConnectionId = null)
+        {
+            var sessions = _sessionService.GetSessionsInRoom(roomId);
 
             foreach(var session in sessions)
             {
-                if(session.ConnectionId == Context.ConnectionId)
+                if(session.ConnectionId == excludeConnectionId)
                 {
                     continue;
                 }
 
-                await Clients.Client(session.ConnectionId)
-                    .ReceiveMessage(response.ReceiverMessage);
+                //ReceiveText
+                await Clients.Client(session.ConnectionId).ReceiveResponse(new EngineResponse
+                {
+                    SenderMessage = message
+                });
             }
         }
     }

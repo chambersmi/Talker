@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Talker.Core.Models;
+using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 
 namespace Talker.Core.Commands.Utilities
@@ -20,14 +21,17 @@ namespace Talker.Core.Commands.Utilities
                 StringComparer.OrdinalIgnoreCase);
         }
 
-        public async Task<string> ExecuteAsync(User user, CommandRequest request)
+        public async Task<EngineResponse> ExecuteAsync(User user, CommandRequest request)
         {
             if(_commands.TryGetValue(request.Command, out var command))
             {
                 return await command.ExecuteAsync(user, request);
             }
 
-            return $"Unknown Command: {request.Command}";
+            return new EngineResponse
+            {
+                SenderMessage = $"Unknown Command: {request.Command}"
+            };
         }
     }
 }
