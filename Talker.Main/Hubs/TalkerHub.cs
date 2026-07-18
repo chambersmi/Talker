@@ -2,6 +2,7 @@
 using Talker.Core.Commands;
 using Talker.Core.Engine;
 using Talker.Core.Models;
+using Talker.Core.Models.Enums;
 using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
@@ -22,22 +23,16 @@ namespace Talker.Hubs
         public override async Task OnConnectedAsync()
         {
 
-            //var user = _sessionService.GetUser(Context.ConnectionId);
+            var session = _sessionService.AddSession(Context.ConnectionId);
 
-            var user = new User
+            session.User = new User
             {
                 Username = $"Mike{Random.Shared.Next(1000, 5000)}",
-                CurrentRoomId = 1, //roomService.getstartingroom().roomid;
+                CurrentRoomId = 1,
                 LoginTime = DateTime.UtcNow
             };
 
-            if (user == null) return;
-
-
-            _sessionService.AddSession(Context.ConnectionId, user);
-
-
-            Console.WriteLine($"{user.Username} connected.");
+            session.State = SessionStateEnum.LoggedIn;
 
             await base.OnConnectedAsync();
         }

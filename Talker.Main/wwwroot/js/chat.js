@@ -24,6 +24,8 @@
             .getElementById("messageList")
             .appendChild(li);
 
+          
+
     });
 
     document.getElementById("send").addEventListener("click", async () => {

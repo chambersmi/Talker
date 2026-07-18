@@ -16,24 +16,26 @@ namespace Talker.Core.Services
             _userService = userService;
         }
 
-        public void AddSession(string connectionId, User user)
+        public Session AddSession(string connectionId)
         {
-            _sessions[connectionId] = new Session
+            var session = new Session
             {
-                ConnectionId = connectionId,
-                User = user
+                ConnectionId = connectionId
             };
 
-            _userService.AddUser(user);
+            _sessions[connectionId] = session;
+
+            return session;
         }
 
         public void RemoveSession(string connectionId)
         {
-            if(_sessions.TryGetValue(connectionId, out var session))
-            {
-                _userService.RemoveUser(session.User);
-                _sessions.Remove(connectionId);
-            }
+            //if(_sessions.TryGetValue(connectionId, out var session))
+            //{
+            //    _userService.RemoveUser(session.User);
+            //    _sessions.Remove(connectionId);
+            //}
+            _sessions.Remove(connectionId);
         }
 
         public Session? GetSession(string connectionId)
@@ -54,13 +56,14 @@ namespace Talker.Core.Services
 
             if(session != null)
             {
-                session.LastActivity = DateTime.Now;
+                session.LastActivity = DateTime.UtcNow;
             }
         }
 
         public IEnumerable<Session> GetSessionsInRoom(int roomId)
         {
-            return _sessions.Values.Where(s => s.User.CurrentRoomId == roomId);
+            return _sessions.Values.Where(s =>
+                s.User != null && s.User.CurrentRoomId == roomId);
         }
     }
 }

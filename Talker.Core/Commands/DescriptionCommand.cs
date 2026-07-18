@@ -6,6 +6,8 @@ using Talker.Core.ParserRequest;
 
 namespace Talker.Core.Commands
 {
+    // This does not actually send a user AFK yet.
+
     public class DescriptionCommand : ICommandAction
     {
         public string CommandName => UserCommands.Desc;
