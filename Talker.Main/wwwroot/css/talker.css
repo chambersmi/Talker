@@ -1,0 +1,48 @@
+﻿html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #111;
+    color: #DDD;
+    font-family: Consolas, monospace;    
+}
+
+#terminalContainer {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    border: .5px solid white;
+}
+
+#terminalOutput {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    white-space: pre-wrap;
+    border: .5px solid white;
+    color: green;
+    font-weight: 800;    
+}
+
+/* <connecting> */
+#prompt {
+    padding-left: 15px;
+    color: cyan;
+    font-weight: bold;    
+}
+
+/* Sender Input */
+#messageInput {
+    border: none;
+    outline: none;
+    padding: 15px;
+    font-family: inherit;
+    font-size: inherit;
+    background: #111;
+    color: white;
+}
+
+.line {
+    margin-bottom: 3px;
+}

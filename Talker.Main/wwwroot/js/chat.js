@@ -1,55 +1,60 @@
 ﻿document.addEventListener("DOMContentLoaded", () => {
+    const terminal = document.getElementById("terminalOutput");
+    const input = document.getElementById("messageInput");
+    const prompt = document.getElementById("prompt");
+
     const connection = new signalR.HubConnectionBuilder()
         .withUrl("/talker")
         .withAutomaticReconnect()
         .build();
 
-    // connection.on("ReceiveResponse", (output) => {
-    //     console.log(`Response: ${response.senderMessage}`);
-
-    //     const li = document.createElement("li");
-    //     li.textContent = `${output}`;
-
-    //     document.getElementById("messageList").appendChild(li);
-    // });
-
+    // Receive Engine Response
     connection.on("ReceiveResponse", function (response) {
-
-        console.log(response.senderMessage);
-
-        const li = document.createElement("li");
-        li.textContent = response.senderMessage;
-
-        document
-            .getElementById("messageList")
-            .appendChild(li);
-
-          
-
+        appendLine(response.senderMessage);
+        input.value = "";
+        input.focus();
     });
 
-    document.getElementById("send").addEventListener("click", async () => {
-        //const user = document.getElementById("userInput").value;
-        const message = document.getElementById("messageInput").value;
+    // Send Message
+    input.addEventListener("keydown", async function (event) {
+        if (event.key !== "Enter") {
+            return;
+        }
+
+        event.preventDefault();
+
+        const message = input.value.trim();
+
+        if (message.length === 0) {
+            return;
+        }
+
         try {
             await connection.invoke("ProcessInput", message);
-           
-        } catch (err) {
-            console.log("Error in Send Message: " + err);
+        }
+        catch (err) {
+            console.err(`InputEventListener_ERROR: ${err}`);
         }
     });
 
     async function start() {
         try {
             await connection.start();
-            console.log("SignalR Connected.");
-        } catch (err) {
-            console.log(err);
+            input.focus();
+        }
+        catch {
             setTimeout(start, 5000);
         }
     }
 
+    // Helper
+    function appendLine(text) {
+        const line = document.createElement("div");
+        line.className = "line";
+        line.textContent = text;
+        terminal.appendChild(line);
+        terminal.scrollTop = terminal.scrollHeight;
+    }
+
     start();
 });
-
-           
