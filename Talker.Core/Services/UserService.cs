@@ -30,5 +30,14 @@ namespace Talker.Core.Services
         {
             return _onlineUsers.Where(u => u.CurrentRoomId == roomId);
         }
+
+        //MCNOTE: Just added this
+        public List<string> GetOnlineUsernames()
+        {
+            return _onlineUsers
+                .OrderBy(u => u.Username)
+                .Select(u => u.Username)
+                .ToList();
+        }
     }
 }

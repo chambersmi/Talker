@@ -2,6 +2,7 @@
     const terminal = document.getElementById("terminalOutput");
     const input = document.getElementById("messageInput");
     const prompt = document.getElementById("prompt");
+    const loginButton = document.getElementById("loginButton");
 
     const connection = new signalR.HubConnectionBuilder()
         .withUrl("/talker")
@@ -13,6 +14,16 @@
         console.log(response);
         appendResponse(response);
         input.value = "";
+        input.focus();
+    });
+
+    connection.on("LoginSuccessful", function () {
+        document.getElementById("loginBar").style.display = "none";
+        input.focus();
+    });
+
+    connection.on("LoginFailed", function (reason) {
+        alert(reason);
         input.focus();
     });
 
@@ -37,6 +48,18 @@
             console.err(`InputEventListener_ERROR: ${err}`);
         }
     });
+
+    loginButton.addEventListener("click", async () => {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        try {
+            await connection.invoke("Login", username, password);
+        }
+        catch (err) {
+            console.error(`Error During Login Process: ${err}`);
+        }
+    })
 
     async function start() {
         try {

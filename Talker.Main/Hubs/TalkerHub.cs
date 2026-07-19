@@ -13,11 +13,16 @@ namespace Talker.Hubs
     {
         private readonly TalkerEngine _engine;
         private readonly SessionService _sessionService;
+        private readonly LoginService _loginService;
 
-        public TalkerHub(TalkerEngine engine, SessionService sessionService)
+        public TalkerHub(
+            TalkerEngine engine, 
+            SessionService sessionService,
+            LoginService loginService)
         {
             _engine = engine;
             _sessionService = sessionService;
+            _loginService = loginService;
         }
 
         public override async Task OnConnectedAsync()
@@ -25,14 +30,17 @@ namespace Talker.Hubs
 
             var session = _sessionService.AddSession(Context.ConnectionId);
 
-            session.User = new User
-            {
-                Username = $"Mike{Random.Shared.Next(1000, 5000)}",
-                CurrentRoomId = 1,
-                LoginTime = DateTime.UtcNow
-            };
+            session.State = SessionStateEnum.EnteringUsername;
 
-            session.State = SessionStateEnum.LoggedIn;
+            await Clients.Caller.ReceiveResponse(new EngineResponse
+            {
+                SenderMessage =
+                @"======================================
+                    Welcome to the Talker System!
+                ======================================
+                Please enter your username: ",
+                TerminalSendType = TerminalSendTypeEnum.System
+            });
 
             await base.OnConnectedAsync();
         }
@@ -53,25 +61,75 @@ namespace Talker.Hubs
 
         public async Task ProcessInput(string input)
         {
-
             _sessionService.UpdateActivity(Context.ConnectionId);
 
-            var user = _sessionService.GetUser(Context.ConnectionId);
+            var session = _sessionService.GetSession(Context.ConnectionId);
 
-            if (user==null)
+            if (session == null)
+                return;
+
+            if (session.State != SessionStateEnum.LoggedIn)
+            {
+                await Clients.Caller.ReceiveResponse(new EngineResponse
+                {
+                    SenderMessage = "Please login first.",
+                    TerminalSendType = TerminalSendTypeEnum.Error
+                });
+
+                return;
+            }
+
+            var response =
+                await _engine.ProcessInput(session.User!, input);
+
+            await Clients.Caller.ReceiveResponse(response);
+
+            if (response.Broadcast)
+            {
+                await BroadcastToRoom(
+                    session.User!.CurrentRoomId,
+                    response.ReceiverMessage,
+                    Context.ConnectionId);
+            }
+
+
+        }
+
+        public async Task LoginFailed(string reason)
+        {
+            await Clients.Caller.LoginFailed("Incorrect username or password");
+        }
+
+        public async Task Login(string username, string password)
+        {
+            var session = _sessionService.GetSession(Context.ConnectionId);
+
+            if(session==null)
             {
                 return;
             }
 
-            var response = await _engine.ProcessInput(user, input);
-
-            await Clients.Caller.ReceiveResponse(response);
-
-            if(response.Broadcast)
+            var user = new User
             {
-                await BroadcastToRoom(user.CurrentRoomId, response.ReceiverMessage, Context.ConnectionId);
-            }
+                Username = username,
+                CurrentRoomId = 1,
+                LoginTime = DateTime.UtcNow,
+                LastActivity = DateTime.UtcNow.AddHours(-3)
+            };
 
+            session.User = user;
+            session.State = SessionStateEnum.LoggedIn;
+
+            var look = await _engine.ProcessInput(user, ".look");
+            await Clients.Caller.ReceiveResponse(look);
+            
+            await Clients.Caller.LoginSuccessful();
+            
+            await Clients.Caller.ReceiveResponse(new EngineResponse
+            {
+                SenderMessage = $"Welcome {user.Username}! You were last logged in on: {user.LastActivity}",
+                TerminalSendType = TerminalSendTypeEnum.System
+            });            
         }
 
         private async Task BroadcastToRoom(int roomId, string message, string? excludeConnectionId = null)

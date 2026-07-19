@@ -9,5 +9,6 @@ namespace Talker.Core.Models
         public SessionStateEnum State { get; set; } = SessionStateEnum.Connected;
         public DateTime ConnectedOn { get; init; } = DateTime.Now;
         public DateTime LastActivity { get; set; } = DateTime.Now;
+        public LoginState LoginState { get; set; } = new();
     }
 }
