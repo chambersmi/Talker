@@ -80,7 +80,7 @@ namespace Talker.Core.Services
             }
 
             user.CurrentRoomId = destinationRoomId;
-
+            
             return true;
 
         }

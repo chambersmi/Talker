@@ -45,7 +45,7 @@
             await connection.invoke("ProcessInput", message);
         }
         catch (err) {
-            console.err(`InputEventListener_ERROR: ${err}`);
+            console.error(`InputEventListener_ERROR: ${err}`);
         }
     });
 

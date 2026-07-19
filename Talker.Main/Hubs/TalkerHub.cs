@@ -81,7 +81,7 @@ namespace Talker.Hubs
 
             var response =
                 await _engine.ProcessInput(session.User!, input);
-
+            
             await Clients.Caller.ReceiveResponse(response);
 
             if (response.Broadcast)

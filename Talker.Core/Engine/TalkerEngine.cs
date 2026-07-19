@@ -35,7 +35,7 @@ namespace Talker.Core.Engine
             {
                 var result = await _router.ExecuteAsync(user, request);
 
-                return await _router.ExecuteAsync(user, request);
+                return result;
             }
 
             return _chatService.BuildChat(user, request.Message);

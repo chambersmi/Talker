@@ -27,10 +27,8 @@ namespace Talker.Core.Commands
 
         public Task<EngineResponse> ExecuteAsync(User user, CommandRequest request)
         {
-            // Find the users current room
             var room = _roomService.GetRoom(user.CurrentRoomId);
 
-            // Return the room description
             if(room == null)
             {
                 return Task.FromResult(EngineResponse.Text($"You are floating in the void!"));
@@ -49,7 +47,6 @@ namespace Talker.Core.Commands
 
             var getRoomInformation = GetRoomInformation(room, people, exits);
 
-            //return Task.FromResult(EngineResponse.Text($"Testing.\n{getRoomInformation}"));
             return Task.FromResult(new EngineResponse
             {
                 SenderMessage = getRoomInformation,
@@ -86,7 +83,6 @@ namespace Talker.Core.Commands
                 
             }
 
-            // BLANK LINE
             sb.AppendLine();
 
 
@@ -96,7 +92,6 @@ namespace Talker.Core.Commands
                 sb.AppendLine(string.Join(", ", exits));
             }
 
-            // BLANK LINE
             sb.AppendLine();
 
             if (!string.IsNullOrWhiteSpace(room.Topic))

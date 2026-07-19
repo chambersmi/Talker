@@ -24,7 +24,7 @@ namespace Talker.Core.Commands.Utilities
         public async Task<EngineResponse> ExecuteAsync(User user, CommandRequest request)
         {
             if(_commands.TryGetValue(request.Command, out var command))
-            {
+            {                
                 return await command.ExecuteAsync(user, request);
             }
 

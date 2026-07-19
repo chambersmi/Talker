@@ -21,7 +21,7 @@ namespace Talker.Core.Commands
             _roomService = roomService;
         }
 
-        //MCNOTE: LEFT OFF HERE
+        //MCNOTE 4:
         public Task<EngineResponse> ExecuteAsync(User user, CommandRequest request)
         {
             if (request.Arguments.Count == 0)
@@ -39,29 +39,53 @@ namespace Talker.Core.Commands
 
             if(roomDestination == null)
             {
-                return Task.FromResult(EngineResponse.Text("Go where?\nUsage: .go <room>"));
+                return Task.FromResult(new EngineResponse
+                {
+                    SenderMessage = "Go where?\nUsage: .go <room>",
+                    TerminalSendType = TerminalSendTypeEnum.System
+                });                
             }
 
             var currentRoom = _roomService.GetRoom(user.CurrentRoomId);
 
             if(currentRoom == null)
             {
-                return Task.FromResult(EngineResponse.Text("You are lost in the void!"));
+                user.CurrentRoomId = 1;
+
+                return Task.FromResult(new EngineResponse
+                {
+                    SenderMessage = "You are lost in the void!\nI have placed you in the Lobby.",
+                    TerminalSendType = TerminalSendTypeEnum.System
+                });
             }
 
             if(roomDestination.RoomId == currentRoom.RoomId)
             {
-                return Task.FromResult(EngineResponse.Text("You are already there!"));
+                return Task.FromResult(new EngineResponse
+                {
+                    SenderMessage = "You are already there!",
+                    TerminalSendType = TerminalSendTypeEnum.System
+                });                
             }
 
             if(!_roomService.CanTravel(currentRoom, roomDestination))
             {
-                return Task.FromResult(EngineResponse.Text($"You can't get to {roomDestination.RoomName} from here."));
+                return Task.FromResult(new EngineResponse
+                {
+                    SenderMessage = $"You can't get to {roomDestination.RoomName} from here.",
+                    TerminalSendType = TerminalSendTypeEnum.System
+                });                
             }
 
             _roomService.MoveUser(user, roomDestination.RoomId);
 
-            return Task.FromResult(EngineResponse.Text($"You walk to {roomDestination.RoomName}"));
+            return Task.FromResult(new EngineResponse
+            {
+                SenderMessage = $"You walk to {roomDestination.RoomName}.",
+                ReceiverMessage = $"{user.Username} goes to {roomDestination.RoomName}",
+                TerminalSendType = TerminalSendTypeEnum.System,
+                Broadcast = true
+            });
 
         }
     }
