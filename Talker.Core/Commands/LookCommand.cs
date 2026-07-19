@@ -5,6 +5,7 @@ using System.Text;
 using Talker.Core.Commands.Utilities;
 using Talker.Core.Common;
 using Talker.Core.Models;
+using Talker.Core.Models.Enums;
 using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
@@ -50,7 +51,12 @@ namespace Talker.Core.Commands
 
             var getRoomInformation = GetRoomInformation(room, people, exits);
 
-            return Task.FromResult(EngineResponse.Text($"Testing.\n{getRoomInformation}"));
+            //return Task.FromResult(EngineResponse.Text($"Testing.\n{getRoomInformation}"));
+            return Task.FromResult(new EngineResponse
+            {
+                SenderMessage = getRoomInformation,
+                TerminalSendType = TerminalSendTypeEnum.Room
+            });
         }
 
         private string GetRoomInformation(Room room, List<string> people, List<string> exits) {

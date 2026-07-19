@@ -10,7 +10,8 @@
 
     // Receive Engine Response
     connection.on("ReceiveResponse", function (response) {
-        appendLine(response.senderMessage);
+        console.log(response);
+        appendResponse(response);
         input.value = "";
         input.focus();
     });
@@ -47,14 +48,60 @@
         }
     }
 
-    // Helper
-    function appendLine(text) {
-        const line = document.createElement("div");
-        line.className = "line";
-        line.textContent = text;
-        terminal.appendChild(line);
+    // Helper Functions
+
+    function appendLine(text, terminalSendType) {
+        const div = document.createElement("div");
+        div.classList.add("line");
+
+        switch (terminalSendType) {
+            case "System":
+                div.classList.add("system");
+                break;
+            case "Chat":
+                div.classList.add("chat");
+                break;
+            case "Room":
+                div.classList.add("room");
+                break;
+
+            case "RoomDescription":
+                div.classList.add("room-description");
+                break;
+
+            case "User":
+                div.classList.add("user");
+                break;
+
+            case "Exit":
+                div.classList.add("exit");
+                break;
+
+            case "Error":
+                div.classList.add("error");
+                break;
+
+            case "Prompt":
+                div.classList.add("prompt");
+                break;
+
+            default:
+                div.classList.add("system");
+                break;
+        }
+
+        div.textContent = text;
+        terminal.appendChild(div);
         terminal.scrollTop = terminal.scrollHeight;
     }
+
+    function appendResponse(response) {
+        const lines = response.senderMessage.split(/\r?\n/);
+
+        for (const text of lines) {
+            appendLine(text, response.terminalSendType);
+        }
+    }    
 
     start();
 });

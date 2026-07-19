@@ -17,7 +17,8 @@ namespace Talker.Core.Services
                 {
                     Broadcast = true,
                     SenderMessage = $"You ask: {message}",
-                    ReceiverMessage = $"{user.Username} asks: {message}"
+                    ReceiverMessage = $"{user.Username} asks: {message}",
+                    TerminalSendType = TerminalSendTypeEnum.Chat
                 };
             }
 
@@ -27,7 +28,8 @@ namespace Talker.Core.Services
                 {
                     Broadcast = true,
                     SenderMessage = $"You exclaim: {message}",
-                    ReceiverMessage = $"{user.Username} exclaims: {message}"
+                    ReceiverMessage = $"{user.Username} exclaims: {message}",
+                    TerminalSendType = TerminalSendTypeEnum.Chat
                 };
             }
 
@@ -35,7 +37,8 @@ namespace Talker.Core.Services
             {
                 Broadcast = true,
                 SenderMessage = $"You say: {message}",
-                ReceiverMessage = $"{user.Username} says: {message}"
+                ReceiverMessage = $"{user.Username} says: {message}",
+                TerminalSendType = TerminalSendTypeEnum.Chat
             };
         }
         

@@ -6,6 +6,7 @@ using Talker.Core.ParserRequest;
 using Talker.Core.Services;
 using Talker.Hubs;
 using Talker.Extensions;
+using System.Text.Json.Serialization;
 
 namespace Talker
 {
@@ -17,7 +18,14 @@ namespace Talker
 
             // Add services to the container.
             builder.Services.AddRazorPages();
-            builder.Services.AddSignalR();
+
+            // Adding Enum converter to read as strings, not ints
+            builder.Services.AddSignalR()
+                .AddJsonProtocol(options =>
+                {
+                    options.PayloadSerializerOptions.Converters.Add(
+                        new JsonStringEnumConverter());
+                });
 
             // Singletons
             builder.Services.AddSingleton<CommandParser>(); // no state

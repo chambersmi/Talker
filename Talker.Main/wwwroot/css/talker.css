@@ -1,8 +1,9 @@
-﻿html,
+﻿/* Main CSS For Talker/Terminal View */
+html,
 body {
     margin: 0;
     padding: 0;
-    height: 100%;
+    height: 100% !important;
     background: #111;
     color: #DDD;
     font-family: Consolas, monospace;    
@@ -12,6 +13,7 @@ body {
     display: flex;
     flex-direction: column;
     height: 100vh;
+    width: 100%;
     border: .5px solid white;
 }
 
@@ -43,6 +45,42 @@ body {
     color: white;
 }
 
+/* Terminal Send Type Colors */
+
 .line {
     margin-bottom: 3px;
+}
+
+.system {
+    color: #d0d0d0;
+}
+
+.chat {
+    color: #ffffff;
+}
+
+.room {
+    color: #5bc0ff;
+    font-weight: bold;
+}
+
+.room-description {
+    color: #cfcfcf;
+}
+
+.user {
+    color: #ffd54f;
+}
+
+.exit {
+    color: #7CFC00;
+}
+
+.error {
+    color: #ff6666;
+    font-weight: bold;
+}
+
+.prompt {
+    color: cyan;
 }

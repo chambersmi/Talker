@@ -4,6 +4,7 @@ using System.Text;
 using Talker.Core.Commands.Utilities;
 using Talker.Core.Common;
 using Talker.Core.Models;
+using Talker.Core.Models.Enums;
 using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
@@ -20,13 +21,15 @@ namespace Talker.Core.Commands
             _roomService = roomService;
         }
 
+        //MCNOTE: LEFT OFF HERE
         public Task<EngineResponse> ExecuteAsync(User user, CommandRequest request)
         {
             if (request.Arguments.Count == 0)
             {
                 return Task.FromResult(new EngineResponse
                 {
-                    SenderMessage = "Go where?\n.Usage: .go <roomname>"
+                    SenderMessage = "Go where?\n.Usage: .go <roomname>",
+                    TerminalSendType = TerminalSendTypeEnum.System
                 });
             }
 
