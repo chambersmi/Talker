@@ -113,7 +113,8 @@ namespace Talker.Hubs
             {
                 Username = username,
                 CurrentRoomId = 1,
-                LoginTime = DateTime.UtcNow
+                LoginTime = DateTime.UtcNow,
+                LastActivity = DateTime.UtcNow.AddHours(-3)
             };
 
             session.User = user;
@@ -126,7 +127,7 @@ namespace Talker.Hubs
             
             await Clients.Caller.ReceiveResponse(new EngineResponse
             {
-                SenderMessage = $"Welcome {user.Username}!",
+                SenderMessage = $"Welcome {user.Username}! You were last logged in on: {user.LastActivity}",
                 TerminalSendType = TerminalSendTypeEnum.System
             });            
         }

@@ -8,5 +8,6 @@ namespace Talker.Hubs
         Task ReceiveResponse(EngineResponse input);
         Task LoginSuccessful();
         Task LoginFailed(string reason);
+        Task RefreshWhoList(List<string> users);
     }
 }

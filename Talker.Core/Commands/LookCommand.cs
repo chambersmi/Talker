@@ -37,9 +37,7 @@ namespace Talker.Core.Commands
             }
 
             var people = _userService.GetUsersInRoom(room.RoomId)
-                //.Select(u => u.Username)
-                .Select(u => $"{u.Username} - {u.Description}")
-                
+                .Select(u => u.Username)
                 .ToList();
 
             // Get Exits
