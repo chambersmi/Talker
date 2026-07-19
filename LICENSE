@@ -1,0 +1,14 @@
+Copyright (c) 2026 Orbiting Erebos. All rights reserved.
+
+This software and all associated documentation files (the "Software") are the 
+proprietary property of the copyright holder. 
+
+Permission is hereby granted STRICTLY for the purposes of code review, architectural 
+evaluation, and educational inspection by prospective employers or peers.
+
+You may NOT:
+1. Modify, distribute, sublicense, or sell the Software or any portion of it.
+2. Use the Software or any portion of it for commercial purposes.
+3. Host a public, production-ready deployment of the Software under any other name.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
