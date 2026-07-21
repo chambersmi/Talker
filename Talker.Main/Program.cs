@@ -34,7 +34,7 @@ namespace Talker
             builder.Services.AddSingleton<UserService>();
             builder.Services.AddSingleton<ChatService>();
             
-            builder.Services.AddScoped<LoginService>();
+            builder.Services.AddSingleton<LoginService>();
 
             builder.Services.AddSingleton<CommandRouter>();                                 
             builder.Services.AddSingleton<TalkerEngine>();

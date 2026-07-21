@@ -14,15 +14,18 @@ namespace Talker.Hubs
         private readonly TalkerEngine _engine;
         private readonly SessionService _sessionService;
         private readonly LoginService _loginService;
+        private readonly UserService _userService;
 
         public TalkerHub(
             TalkerEngine engine, 
             SessionService sessionService,
-            LoginService loginService)
+            LoginService loginService,
+            UserService userService)
         {
             _engine = engine;
             _sessionService = sessionService;
             _loginService = loginService;
+            _userService = userService;
         }
 
         public override async Task OnConnectedAsync()
@@ -52,6 +55,7 @@ namespace Talker.Hubs
             if(user != null)
             {
                 Console.WriteLine($"{user.Username} disconnected.");
+                _userService.RemoveUser(user);
             }
 
             _sessionService.RemoveSession(Context.ConnectionId);
@@ -119,6 +123,8 @@ namespace Talker.Hubs
 
             session.User = user;
             session.State = SessionStateEnum.LoggedIn;
+
+            _userService.AddUser(user);
 
             var look = await _engine.ProcessInput(user, ".look");
             await Clients.Caller.ReceiveResponse(look);

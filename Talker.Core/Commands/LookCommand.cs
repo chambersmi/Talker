@@ -34,9 +34,7 @@ namespace Talker.Core.Commands
                 return Task.FromResult(EngineResponse.Text($"You are floating in the void!"));
             }
 
-            var people = _userService.GetUsersInRoom(room.RoomId)
-                .Select(u => u.Username)
-                .ToList();
+            var people = _userService.GetUsersInRoom(room.RoomId, user.UserId);
 
             // Get Exits
             var exits = room.ConnectedRooms
@@ -58,7 +56,7 @@ namespace Talker.Core.Commands
 
             var sb = new StringBuilder();
 
-            sb.AppendLine($"Room: {room.RoomName}");
+            sb.AppendLine($"Room: {room.RoomName}\n\n");
 
             // BLANK LINE
             sb.AppendLine();

@@ -23,22 +23,20 @@ namespace Talker.Core.Commands
 
         public Task<EngineResponse> ExecuteAsync(User user, CommandRequest request)
         {
-            var users = _userService.OnlineUsers
-                .OrderBy(u => u.Username)
-                .ToList();
+            var getAllUsers = _userService.GetAllUsersLoggedOn();
 
             var sb = new StringBuilder();
 
             sb.AppendLine("Users Online:");
             sb.AppendLine("-------------");
 
-            foreach(var onlineUser in users)
+            foreach(var users in getAllUsers)
             {
-                sb.AppendLine($"{onlineUser.Username} {onlineUser.Description}\t{onlineUser.CurrentRoomId}");
+                sb.AppendLine(users);
             }
 
             sb.AppendLine();
-            sb.AppendLine($"Total Users: {users.Count}");
+            sb.AppendLine($"Total Users: {getAllUsers.Count}");
             sb.AppendLine();
 
             return Task.FromResult(EngineResponse.Text(sb.ToString().TrimEnd()));

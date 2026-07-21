@@ -39,5 +39,21 @@ namespace Talker.Core.Services
                 .Select(u => u.Username)
                 .ToList();
         }
+
+        public List<string> GetUsersInRoom(int roomId, Guid currentUserId)
+        {
+            return _onlineUsers
+                .Where(u => u.CurrentRoomId == roomId && u.UserId != currentUserId)
+                .Select(u => $"{u.Username} {u.Description}")
+                .ToList();
+        }
+
+        public List<string> GetAllUsersLoggedOn()
+        {
+            return _onlineUsers
+                .OrderBy(u => u.Username)
+                .Select(u => $"{u.Username} {u.Description}\tRoom: {u.CurrentRoomId}")
+                .ToList();
+        }
     }
 }

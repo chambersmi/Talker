@@ -75,50 +75,24 @@
 
     function appendLine(text, terminalSendType) {
         const div = document.createElement("div");
-        div.classList.add("line");
 
-        switch (terminalSendType) {
-            case "System":
-                div.classList.add("system");
-                break;
-            case "Chat":
-                div.classList.add("chat");
-                break;
-            case "Room":
-                div.classList.add("room");
-                break;
+        const typeClass = terminalSendType ? terminalSendType.toLowerCase() : "system";
 
-            case "RoomDescription":
-                div.classList.add("room-description");
-                break;
+        div.classList.add("line", `line-${typeClass}`);
 
-            case "User":
-                div.classList.add("user");
-                break;
-
-            case "Exit":
-                div.classList.add("exit");
-                break;
-
-            case "Error":
-                div.classList.add("error");
-                break;
-
-            case "Prompt":
-                div.classList.add("prompt");
-                break;
-
-            default:
-                div.classList.add("system");
-                break;
+        if (text === "") {
+            div.innerHTML = "&nbsp;";
+        }
+        else
+        {
+            div.textContent = text;
         }
 
-        div.textContent = text;
         terminal.appendChild(div);
         terminal.scrollTop = terminal.scrollHeight;
     }
 
-    function appendResponse(response) {
+    function appendResponse(response) {        
         const lines = response.senderMessage.split(/\r?\n/);
 
         for (const text of lines) {
