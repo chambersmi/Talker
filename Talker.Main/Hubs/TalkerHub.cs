@@ -7,7 +7,7 @@ using Talker.Core.Models.Responses;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
 
-namespace Talker.Hubs
+namespace Talker.Main.Hubs
 {
     public class TalkerHub : Hub<ITalkerClient>
     {

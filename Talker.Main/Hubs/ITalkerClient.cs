@@ -1,7 +1,7 @@
 ﻿
 using Talker.Core.Models.Responses;
 
-namespace Talker.Hubs
+namespace Talker.Main.Hubs
 {
     public interface ITalkerClient
     {

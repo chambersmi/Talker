@@ -1,14 +1,12 @@
-using System.Windows.Input;
-using Talker.Core.Commands;
+using System.Text.Json.Serialization;
 using Talker.Core.Commands.Utilities;
 using Talker.Core.Engine;
 using Talker.Core.ParserRequest;
 using Talker.Core.Services;
-using Talker.Hubs;
-using Talker.Extensions;
-using System.Text.Json.Serialization;
+using Talker.Main.Extensions;
+using Talker.Main.Hubs;
 
-namespace Talker
+namespace Talker.Main
 {
     public class Program
     {

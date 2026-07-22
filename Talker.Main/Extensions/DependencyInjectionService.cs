@@ -1,7 +1,7 @@
 ﻿using Talker.Core.Commands;
 using Talker.Core.Commands.Utilities;
 
-namespace Talker.Extensions
+namespace Talker.Main.Extensions
 {
     /// <summary>
     /// This class is going to grow very large when registering all commands
